@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Nancy 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --rosa-claro:#ffe6ef;
+  --rosa:#f8b6c8;
+  --rosa-intenso:#f38ba8;
+  --vino:#8b2e3c;
+  --blanco:#fffafd;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+html, body{
+  width:100%;
+  height:100%;
+  margin:0;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:
+    radial-gradient(circle at top,#fff0f6 0%,#ffd6e6 35%,#f8b6c8 100%);
+  background-color:#f8b6c8; /* respaldo */
+  color:#5a1f2a;
+  overflow:hidden;
+}
+
+
+/* 🌸 PETALOS */
+.petals{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  transition:opacity 2s ease;
+}
+
+.petals.hide{opacity:0;}
+
+.petal{
+  position:absolute;
+  top:-10%;
+  width:18px;
+  height:26px;
+  background:radial-gradient(circle at top,var(--rosa),var(--rosa-intenso));
+  border-radius:60% 60% 60% 60%;
+  opacity:.35;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  to{transform:translateY(120vh) rotate(360deg);}
+}
+
+/* ESCENAS */
+.scene{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 1.5s ease;
+  z-index:2;
+}
+
+.scene.active{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.scene::before{
+  content:'';
+  position:absolute;
+  inset:-10%;
+  background:
+    radial-gradient(circle at center,
+      rgba(248,182,200,.35),
+      transparent 65%);
+  z-index:-1;
+}
+
+
+/* TARJETA */
+.card{
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,235,243,.95) 0%,
+      rgba(255,214,230,.75) 60%,
+      rgba(255,214,230,.25) 100%
+    );
+  backdrop-filter:blur(22px);
+  border-radius:38px;
+  padding:48px 38px;
+  max-width:600px;
+  text-align:center;
+  box-shadow:
+    0 40px 90px rgba(243,139,168,.35),
+    inset 0 0 0 1px rgba(255,255,255,.45);
+  animation:float 6s ease-in-out infinite;
+}
+
+
+@keyframes float{
+  50%{transform:translateY(-10px);}
+}
+
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,5vw,3.2rem);
+  margin-bottom:18px;
+}
+
+p{
+  font-size:1.12rem;
+  line-height:1.75;
+  opacity:.92;
+}
+
+.click{
+  margin-top:25px;
+  font-size:.9rem;
+  opacity:.6;
+  font-style:italic;
+}
+
+/* BOTONES */
+.buttons{
+  display:flex;
+  justify-content:center;
+  gap:40px;
+  margin-top:40px;
+}
+
+button{
+  border:none;
+  border-radius:45px;
+  padding:15px 36px;
+  font-size:1.1rem;
+  cursor:pointer;
+  transition:.3s;
+}
+
+#yes{
+  background:linear-gradient(135deg,#f38ba8,#ff9bb8);
+  color:white;
+  box-shadow:0 20px 45px rgba(243,139,168,.6);
+}
+
+#yes:hover{
+  transform:scale(1.18);
+  box-shadow:0 25px 55px rgba(243,139,168,.8);
+}
+
+#yes:hover{transform:scale(1.15);}
+
+#no{
+  background:linear-gradient(135deg,#ffe0ea,#ffd1dd);
+  color:#7a2b38;
+  position:relative;
+  box-shadow:0 12px 30px rgba(243,139,168,.25);
+  transition:transform .35s ease;
+}
+
+/* 💖 CORAZON */
+.heart{
+  font-size:5rem;
+  animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+  50%{transform:scale(1.3);}
+}
+
+.heart{
+  position:relative;
+  text-shadow:
+    0 0 20px rgba(255,182,200,.8),
+    0 0 40px rgba(243,139,168,.9);
+}
+
+body.night{
+  background:
+    radial-gradient(circle at top,
+      #1a0610 0%,
+      #3b0f1e 35%,
+      #6a1c3b 100%);
+  background-color:#1a0610; /* respaldo oscuro */
+  color:#ffe6ef;
+  transition:background 3s ease,color 3s ease;
+}
+
+
+/* 🎵 REPRODUCTOR */
+.player{
+  position:fixed;
+  bottom:22px;
+  left:50%;
+  transform:translateX(-50%);
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255,235,243,.95),
+      rgba(255,214,230,.85)
+    );
+  backdrop-filter:blur(22px);
+  border-radius:60px;
+  padding:12px 24px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  box-shadow:0 20px 50px rgba(243,139,168,.45);
+  z-index:3;
+}
+
+
+.player span{
+  font-size:.9rem;
+  font-style:italic;
+  opacity:.75;
+}
+
+.player button{
+  background:none;
+  font-size:1.4rem;
+}
+
+.player input{width:120px;}
+
+@media(max-width:480px){
+  .card{padding:34px 24px;}
+  .player span{display:none;}
+}
+
+/* 💥 CONFETI DE CORAZONES */
+.confetti{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:5;
+}
+
+.confetti span{
+  position:absolute;
+  font-size:1.4rem;
+  animation:confetti 4s linear forwards;
+  opacity:.9;
+}
+
+@keyframes confetti{
+  from{
+    transform:translateY(-10vh) scale(1);
+    opacity:1;
+  }
+  to{
+    transform:translateY(110vh) scale(.6);
+    opacity:0;
+  }
+}
+
+/* ✨ TEXTO QUE SE ESCRIBE */
+.type{
+  min-height:3.5em;
+  white-space:pre-line;
+  animation:blink 1s infinite;
+}
+
+@keyframes blink{
+  50%{opacity:.6;}
+}
+
+/* 🌙 MODO NOCHE ROMÁNTICO */
+body.night{
+  background:
+    radial-gradient(circle at top,
+      #3b0f1e 0%,
+      #6a1c3b 40%,
+      #a23a5e 100%);
+  color:#ffe6ef;
+  transition:background 3s ease,color 3s ease;
+}
+
+/* tarjetas en modo noche */
+body.night .card{
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,220,235,.18) 0%,
+      rgba(162,58,94,.35) 60%,
+      rgba(0,0,0,.25) 100%
+    );
+  box-shadow:
+    0 50px 120px rgba(243,139,168,.45),
+    inset 0 0 0 1px rgba(255,255,255,.25);
+  color:#fff0f6;
+  transition:all 3s ease;
+}
+
+/* textos más suaves */
+body.night p{
+  opacity:.95;
+}
+
+/* reproductor noche */
+body.night .player{
+  background:
+    linear-gradient(
+      135deg,
+      rgba(162,58,94,.65),
+      rgba(59,15,30,.85)
+    );
+  box-shadow:0 25px 70px rgba(243,139,168,.55);
+  color:#fff;
+  transition:all 3s ease;
+}
+
+/* 🌌 ESTRELLAS */
+.stars{
+  position:fixed;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity 3s ease;
+}
+
+body.night .stars{
+  opacity:1;
+}
+
+.star{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:white;
+  border-radius:50%;
+  opacity:.6;
+  animation:twinkle 4s infinite ease-in-out;
+}
+
+@keyframes twinkle{
+  50%{opacity:.2; transform:scale(1.8);}
+}
+
+.glow-name{
+  background:linear-gradient(90deg,#ffd6e6,#fff0f6,#ffd6e6);
+  background-size:200%;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:shine 4s infinite linear;
+}
+
+@keyframes shine{
+  to{background-position:200%;}
+}
+
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background:inherit;
+  z-index:-2;
+}
+
+.star{
+  position:fixed;
+  font-size:18px;
+  color:#ffd6e6;
+  pointer-events:none;
+  animation:starFloat 1.8s ease-out forwards;
+  text-shadow:0 0 8px rgba(255,182,213,.8);
+}
+
+@keyframes starFloat{
+  from{
+    transform:translate(-50%,-50%) scale(.4);
+    opacity:1;
+  }
+  to{
+    transform:translate(-50%,-140%) scale(1.4);
+    opacity:0;
+  }
+}
+
+.fade-black{
+  position:fixed;
+  inset:0;
+  background:#000;
+  opacity:0;
+  pointer-events:none;
+  z-index:9999;
+  transition:opacity 6s ease;
+}
+
+.fade-black.show{
+  opacity:1;
+}
+
+/* 🧠 ARREGLO: tarjeta final siempre visible */
+#final{
+  z-index: 6;
+}
+
+/* espacio extra para que el texto no quede pegado al player */
+#final .card{
+  margin-bottom:120px;
+}
+
+body.night .player{
+  opacity:0;
+  animation:playerFade 4s ease forwards;
+  animation-delay:3s;
+}
+
+@keyframes playerFade{
+  to{opacity:0.85;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<!-- 🌸 PETALOS -->
+<div class="petals" id="petals"></div>
+
+<!-- ESCENAS -->
+<div class="scene active">
+  <div class="card">
+    <h1>Nancy 🌸</h1>
+    <p>Si el amor tuviera forma,  
+    sería suave…  
+    y se parecería mucho a ti.</p>
+    <div class="click">Toca la pantalla 💗</div>
+  </div>
+</div>
+
+<div class="scene">
+  <div class="card">
+    <h1>Desde que llegaste</h1>
+    <p>Todo se siente más bonito,  
+    más tranquilo,  
+    más hogar.</p>
+    <div class="click">Sigue tocando ✨</div>
+  </div>
+</div>
+
+<div class="scene">
+  <div class="card">
+    <h1>Y tú, Nancy</h1>
+    <p>Eres mi coincidencia favorita,  
+    mi pensamiento bonito,  
+    mi calma.</p>
+    <div class="click">Un poco más 💕</div>
+  </div>
+</div>
+
+<div class="scene">
+  <div class="card">
+    <h1>¿Quieres ser mi San Valentín? 💘</h1>
+    <div class="buttons">
+      <button id="yes">Sí, quiero 💖</button>
+      <button id="no">No 🙈</button>
+    </div>
+  </div>
+</div>
+
+<div class="scene" id="surprise">
+  <div class="card">
+    <h1>Sabía que dirías que sí…</h1>
+    <p>Y quería que supieras  
+    que este detalle viene del corazón.</p>
+  </div>
+</div>
+
+<div class="scene" id="final">
+  <div class="card">
+    <div class="heart">💖</div>
+    <h1>Nancy 💖</h1>
+    <p class="type" id="typed"></p>
+  </div>
+</div>
+
+
+<!-- 🎵 REPRODUCTOR -->
+<div class="player">
+  <span>Cuando quieras… esta canción es para ti 💗</span>
+  <button onclick="back()">⏮</button>
+  <button onclick="toggle()" id="play">▶</button>
+  <button onclick="forward()">⏭</button>
+  <input type="range" id="progress" value="0">
+</div>
+
+<audio id="music" src="feliz_me_siento.mp3"></audio>
+
+<script>
+// 🌸 PETALOS
+const petals=document.getElementById('petals');
+for(let i=0;i<30;i++){
+  const p=document.createElement('div');
+  p.className='petal';
+  p.style.left=Math.random()*100+'%';
+  p.style.animationDuration=10+Math.random()*10+'s';
+  petals.appendChild(p);
+}
+
+// ESCENAS
+const scenes=document.querySelectorAll('.scene');
+let index=0;
+document.body.addEventListener('click',e=>{
+  if(e.target.tagName==='BUTTON')return;
+  if(index<3){
+    scenes[index].classList.remove('active');
+    index++;
+    scenes[index].classList.add('active');
+  }
+});
+
+// 💕 BOTÓN NO → SE CONVIERTE EN SÍ
+const no=document.getElementById('no');
+const frasesNo=[
+  "¿Segura? 🥺",
+  "No seas así 💗",
+  "Yo sé que sí quieres 😌",
+  "Mira el botón bonito 👀"
+];
+let intentos=0;
+
+no.addEventListener('mouseenter',()=>{
+  if(intentos>=frasesNo.length){
+    no.textContent="Está bien… Sí 💖";
+    no.style.transform="translateX(0)";
+    no.style.background="linear-gradient(135deg,#f38ba8,#b23a52)";
+    no.style.color="white";
+    no.style.boxShadow="0 15px 35px rgba(179,58,82,.5)";
+    return;
+  }
+  no.style.transform=`translate(${Math.random()*140-70}px,${Math.random()*80-40}px)`;
+  no.textContent=frasesNo[intentos];
+  intentos++;
+});
+
+// cuando ya es SÍ, actúa como el botón YES
+no.addEventListener('click',()=>{
+  if(no.textContent.includes("Sí")){
+    yes.click();
+  }
+});
+
+
+// 💖 SÍ + SORPRESA
+const yes=document.getElementById('yes');
+const surprise=document.getElementById('surprise');
+const final=document.getElementById('final');
+
+yes.addEventListener('click',()=>{
+  scenes[index].classList.remove('active');
+  petals.classList.add('hide');
+
+  activarModoNoche(); // 🌙
+  stars.style.opacity=1; // 🌌
+
+  surprise.classList.add('active');
+
+  setTimeout(()=>{
+    surprise.classList.remove('active');
+
+    // brillo del nombre Nancy
+    final.querySelector('h1').classList.add('glow-name');
+
+    final.classList.add('active');
+  },4000);
+});
+
+// 🎵 MUSICA
+const music=document.getElementById('music');
+const play=document.getElementById('play');
+const progress=document.getElementById('progress');
+
+function toggle(){
+  if(music.paused){
+    music.play(); play.textContent='⏸';
+  }else{
+    music.pause(); play.textContent='▶';
+  }
+}
+
+music.addEventListener('timeupdate',()=>{
+  progress.value=(music.currentTime/music.duration)*100||0;
+});
+
+progress.oninput=()=>{
+  music.currentTime=(progress.value/100)*music.duration;
+};
+
+function back(){music.currentTime-=10;}
+function forward(){music.currentTime+=10;}
+</script>
+
+<script>
+// 💥 CONFETI
+function confetti(){
+  const layer=document.createElement('div');
+  layer.className='confetti';
+  document.body.appendChild(layer);
+
+  for(let i=0;i<40;i++){
+    const c=document.createElement('span');
+    c.textContent='💗';
+    c.style.left=Math.random()*100+'%';
+    c.style.animationDuration=3+Math.random()*2+'s';
+    c.style.fontSize=16+Math.random()*20+'px';
+    layer.appendChild(c);
+  }
+
+  setTimeout(()=>layer.remove(),5000);
+}
+
+// ✨ TEXTO LETRA POR LETRA
+const mensajeFinal=
+`Nancy…
+
+Elegirte no fue una pregunta.
+Fue una respuesta.
+
+Gracias por este sí,
+por tu luz,
+por tu forma tan bonita de existir.
+
+Te amo 🌷`;
+
+function escribirTexto(){
+  const el=document.getElementById('typed');
+  let i=0;
+  el.textContent='';
+  const interval=setInterval(()=>{
+    el.textContent+=mensajeFinal[i];
+    i++;
+    if(i>=mensajeFinal.length) clearInterval(interval);
+  },55);
+}
+
+// 🔥 MEJORA DEL SÍ
+yes.addEventListener('click',()=>{
+  confetti();
+
+  setTimeout(()=>{
+    escribirTexto();
+  },1200);
+});
+
+</script>
+
+<script>
+// 🌙 ACTIVAR MODO NOCHE
+function activarModoNoche(){
+  document.body.classList.add('night');
+}
+</script>
+
+<script>
+// 🌌 CREAR ESTRELLAS
+const stars=document.getElementById('stars');
+for(let i=0;i<80;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  s.style.left=Math.random()*100+'%';
+  s.style.top=Math.random()*100+'%';
+  s.style.animationDelay=Math.random()*5+'s';
+  stars.appendChild(s);
+}
+
+document.addEventListener('click', e=>{
+  for(let i=0;i<3;i++){
+    const star=document.createElement('div');
+    star.className='star';
+    star.textContent='✨';
+    star.style.left=e.clientX+Math.random()*20-10+'px';
+    star.style.top=e.clientY+Math.random()*20-10+'px';
+    document.body.appendChild(star);
+    setTimeout(()=>star.remove(),1800);
+  }
+});
+
+</script>
+
+</body>
+</html>
+
